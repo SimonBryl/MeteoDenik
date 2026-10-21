@@ -1,7 +1,9 @@
 package cz.utb.meteodenik.ui
 
 import android.content.Intent
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -15,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import cz.utb.meteodenik.DetailMestaActivity
 import cz.utb.meteodenik.R
 import cz.utb.meteodenik.ZaznamUlozenReceiver
+import cz.utb.meteodenik.model.UKAZKOVA_MESTA
 
 @Composable
 fun SeznamMestObrazovka() {
@@ -26,14 +29,26 @@ fun SeznamMestObrazovka() {
                 text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineSmall
             )
-            Button(onClick = {
-                val intent = Intent(context, DetailMestaActivity::class.java).apply {
-                    putExtra(DetailMestaActivity.EXTRA_MESTO, "Zlín")
-                    putExtra(DetailMestaActivity.EXTRA_TEPLOTA, 21.4)
+            val context = LocalContext.current
+            UKAZKOVA_MESTA.forEach { mesto ->
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            // 1. Připravíme Intent pro přechod na detail
+                            val intent = Intent(context, DetailMestaActivity::class.java)
+                            // 2. Přibalíme data města, na které se zrovna kliklo
+                            intent.putExtra(DetailMestaActivity.EXTRA_MESTO, mesto.nazev)
+                            intent.putExtra(DetailMestaActivity.EXTRA_TEPLOTA, mesto.teplota)
+                            // 3. Odstartujeme druhou obrazovku
+                            context.startActivity(intent)
+                        }
+                        .padding(16.dp)
+                ) {
+                    Text(text = mesto.nazev)
+                    // Předpokládá text "<string name="teplota_format">%.1f °C</string>" v strings.xml
+                    Text(text = stringResource(R.string.teplota_format, mesto.teplota))
                 }
-                context.startActivity(intent)
-            }) {
-                Text(stringResource(R.string.otevri_detail))
             }
             Button(onClick = {
                 context.sendBroadcast(
