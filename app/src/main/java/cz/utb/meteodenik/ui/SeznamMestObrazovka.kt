@@ -18,11 +18,21 @@ import cz.utb.meteodenik.DetailMestaActivity
 import cz.utb.meteodenik.R
 import cz.utb.meteodenik.ZaznamUlozenReceiver
 import cz.utb.meteodenik.model.UKAZKOVA_MESTA
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.foundation.background
+import androidx.compose.ui.res.colorResource
 
 @Composable
 fun SeznamMestObrazovka() {
     val context = LocalContext.current          // Context pro startActivity – na začátku funkce
-
+    val pocet = UKAZKOVA_MESTA.size
+    Text(
+        text = stringResource(
+            R.string.seznam_titulek_pocet,
+            pluralStringResource(R.plurals.pocet_zaznamu, pocet, pocet)
+        ),
+        style = MaterialTheme.typography.headlineSmall
+    )
     Scaffold { insety ->
         Column(modifier = Modifier.padding(insety).padding(16.dp)) {
             Text(
@@ -30,11 +40,16 @@ fun SeznamMestObrazovka() {
                 style = MaterialTheme.typography.headlineSmall
             )
             val context = LocalContext.current
+            PolohaKarta(onPolohaPovolena = {})
             UKAZKOVA_MESTA.forEach { mesto ->
                 Column(
+
                     modifier = Modifier
+                        .background(colorResource(R.color.pozadi_karty))
                         .fillMaxWidth()
                         .clickable {
+
+
                             // 1. Připravíme Intent pro přechod na detail
                             val intent = Intent(context, DetailMestaActivity::class.java)
                             // 2. Přibalíme data města, na které se zrovna kliklo

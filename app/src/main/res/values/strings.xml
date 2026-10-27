@@ -11,4 +11,22 @@
     <string name="teplota_format">%1$.1f °C</string>
     <string name="teplota_chybi">Teplota není k dispozici</string>
     <string name="poslat_zpravu">Zapsat záznam</string>
+
+    <string name="poloha_zjistit">poloha_zjistit</string>
+    <string name="poloha_vysvetleni">Přibližnou polohu potřebujeme, abychom vám nabídli počasí ve městě, kde právě jste</string>
+    <string name="poloha_pokracovat">pokracovat</string>
+    <string name="poloha_povolena">poloha_povolena</string>
+    <string name="poloha_bez_opravneni">poloha_bez_opravneni</string>
+    <string name="otevrit_nastaveni">otevrit_nastaveni</string>
+    <string name="seznam_titulek_pocet">Moje města — %1$s</string>
+    <plurals name="pocet_zaznamu">
+        <item quantity="one">%1$d záznam</item>
+        <item quantity="few">%1$d záznamy</item>
+        <item quantity="many">%1$d záznamu</item>
+        <item quantity="other">%1$d záznamů</item>
+    </plurals>
+    <string-array name="jednotky_teploty">
+        <item>Celsius</item>
+        <item>Fahrenheit</item>
+    </string-array>
 </resources>

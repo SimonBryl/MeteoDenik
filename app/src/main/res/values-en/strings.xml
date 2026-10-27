@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">MeteoDenik</string>
+    <string name="uvodni_text">Meteo deník - Šimon Brýl</string>">
+    <string name="text_po_kliknuti">Today was 21°C a sunny</string>
+    <string name="akce_zmen_text">Save todays weather</string>
+    <string name="title_activity_detail_mesta">DetailMestaActivity</string>
+    <string name="otevri_detail">Open detail of city</string>
+    <string name="mesto_nezname">not known city</string>
+    <string name="sdilet_zaznam">Share weather</string>
+    <string name="sdileny_text">%1$s: %2$.1f °C — saved</string>
+    <string name="teplota_format">%1$.1f °C</string>
+    <string name="teplota_chybi">Temperature isnt available</string>
+    <string name="poslat_zpravu">Save</string>
+
+    <string name="poloha_zjistit">search position</string>
+    <string name="poloha_vysvetleni">We need your position</string>
+    <string name="poloha_pokracovat">continue</string>
+    <string name="poloha_povolena">all good</string>
+    <string name="poloha_bez_opravneni">without permision</string>
+    <string name="otevrit_nastaveni">open setings</string>
+    <string name="seznam_titulek_pocet">my cities — %1$s</string>
+    <plurals name="pocet_zaznamu">
+        <item quantity="one">%1$d záznam</item>
+        <item quantity="few">%1$d záznamy</item>
+        <item quantity="many">%1$d záznamu</item>
+        <item quantity="other">%1$d záznamů</item>
+    </plurals>
+    <string-array name="jednotky_teploty">
+        <item>Celsius</item>
+        <item>Fahrenheit</item>
+    </string-array>
+</resources>
