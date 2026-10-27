@@ -12,12 +12,14 @@
     <string name="teplota_chybi">Teplota není k dispozici</string>
     <string name="poslat_zpravu">Zapsat záznam</string>
 
-    <string name="poloha_zjistit">poloha_zjistit</string>
+    <string name="poloha_zjistit">Zjistit polohu</string>
     <string name="poloha_vysvetleni">Přibližnou polohu potřebujeme, abychom vám nabídli počasí ve městě, kde právě jste</string>
     <string name="poloha_pokracovat">pokracovat</string>
     <string name="poloha_povolena">poloha_povolena</string>
     <string name="poloha_bez_opravneni">poloha_bez_opravneni</string>
     <string name="otevrit_nastaveni">otevrit_nastaveni</string>
+    <string name="poloha_souradnice">Vaše poloha: šířka %.4f, délka %.4f</string>
+    <string name="poloha_nedostupna">Oprávnění uděleno, ale poloha zatím nebyla zjištěna.</string>
     <string name="seznam_titulek_pocet">Moje města — %1$s</string>
     <plurals name="pocet_zaznamu">
         <item quantity="one">%1$d záznam</item>

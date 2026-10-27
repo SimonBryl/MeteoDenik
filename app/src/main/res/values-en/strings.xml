@@ -10,20 +10,22 @@
     <string name="sdileny_text">%1$s: %2$.1f °C — saved</string>
     <string name="teplota_format">%1$.1f °C</string>
     <string name="teplota_chybi">Temperature isnt available</string>
-    <string name="poslat_zpravu">Save</string>
+    <string name="poslat_zpravu">Add record</string>
 
-    <string name="poloha_zjistit">search position</string>
+    <string name="poloha_zjistit">Find my position</string>
     <string name="poloha_vysvetleni">We need your position</string>
     <string name="poloha_pokracovat">continue</string>
     <string name="poloha_povolena">all good</string>
     <string name="poloha_bez_opravneni">without permision</string>
     <string name="otevrit_nastaveni">open setings</string>
+    <string name="poloha_souradnice">Vaše poloha: šířka %.4f, délka %.4f</string>
+    <string name="poloha_nedostupna">Oprávnění uděleno, ale poloha zatím nebyla zjištěna.</string>
     <string name="seznam_titulek_pocet">my cities — %1$s</string>
     <plurals name="pocet_zaznamu">
-        <item quantity="one">%1$d záznam</item>
-        <item quantity="few">%1$d záznamy</item>
-        <item quantity="many">%1$d záznamu</item>
-        <item quantity="other">%1$d záznamů</item>
+        <item quantity="one">%1$d records</item>
+        <item quantity="few">%1$d records</item>
+        <item quantity="many">%1$d records</item>
+        <item quantity="other">%1$d records</item>
     </plurals>
     <string-array name="jednotky_teploty">
         <item>Celsius</item>

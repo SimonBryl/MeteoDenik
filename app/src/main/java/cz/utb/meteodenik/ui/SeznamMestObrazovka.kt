@@ -25,18 +25,19 @@ import androidx.compose.ui.res.colorResource
 @Composable
 fun SeznamMestObrazovka() {
     val context = LocalContext.current          // Context pro startActivity – na začátku funkce
-    val pocet = UKAZKOVA_MESTA.size
-    Text(
-        text = stringResource(
-            R.string.seznam_titulek_pocet,
-            pluralStringResource(R.plurals.pocet_zaznamu, pocet, pocet)
-        ),
-        style = MaterialTheme.typography.headlineSmall
-    )
+
     Scaffold { insety ->
         Column(modifier = Modifier.padding(insety).padding(16.dp)) {
             Text(
                 text = stringResource(R.string.app_name),
+                style = MaterialTheme.typography.headlineSmall
+            )
+            val pocet = UKAZKOVA_MESTA.size
+            Text(
+                text = stringResource(
+                    R.string.seznam_titulek_pocet,
+                    pluralStringResource(R.plurals.pocet_zaznamu, pocet, pocet)
+                ),
                 style = MaterialTheme.typography.headlineSmall
             )
             val context = LocalContext.current
