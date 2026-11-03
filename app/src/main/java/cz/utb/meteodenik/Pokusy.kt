@@ -1,6 +1,5 @@
 package cz.utb.meteodenik
-
-data class Mesto(val nazev: String, val teplota: Double)
+import cz.utb.meteodenik.model.Mesto
 
 object Konfigurace {
     const val ZAKLADNI_URL = "https://api.open-meteo.com/v1/forecast"

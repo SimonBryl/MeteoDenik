@@ -11,6 +11,12 @@
     <string name="teplota_format">%1$.1f °C</string>
     <string name="teplota_chybi">Teplota není k dispozici</string>
     <string name="poslat_zpravu">Zapsat záznam</string>
+    <string name="mesto_teplota">%1$s °C</string>
+    <string name="mesto_teplota_neznama">Neznámá teplota</string>
+    <string name="mesto_pole_label">Název města</string>
+    <string name="mesto_pridat">Přidat</string>
+    <string name="mesta_prazdno">Zatím tu není žádné město</string>
+    <string name="mesta_titulek">Moje města</string>
 
     <string name="poloha_zjistit">Zjistit polohu</string>
     <string name="poloha_vysvetleni">Přibližnou polohu potřebujeme, abychom vám nabídli počasí ve městě, kde právě jste</string>
