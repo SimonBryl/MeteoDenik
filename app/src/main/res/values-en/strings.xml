@@ -1,6 +1,8 @@
 <resources>
+
+
     <string name="app_name">MeteoDenik</string>
-    <string name="uvodni_text">Meteo deník - Šimon Brýl</string>">
+    <string name="uvodni_text">Meteo deník - Šimon Brýl</string>
     <string name="text_po_kliknuti">Today was 21°C a sunny</string>
     <string name="akce_zmen_text">Save todays weather</string>
     <string name="title_activity_detail_mesta">DetailMestaActivity</string>
@@ -11,12 +13,14 @@
     <string name="teplota_format">%1$.1f °C</string>
     <string name="teplota_chybi">Temperature isnt available</string>
     <string name="poslat_zpravu">Add record</string>
-    <string name="mesto_teplota">%1$s °C</string>
-    <string name="mesto_teplota_neznama">Neznámá teplota</string>
-    <string name="mesto_pole_label">Název města</string>
-    <string name="mesto_pridat">Přidat</string>
-    <string name="mesta_prazdno">Zatím tu není žádné město</string>
-    <string name="mesta_titulek">Moje města</string>
+    <string name="mesta_titulek">My cities</string>
+    <string name="mesta_prazdno">No cities yet. Add the first one.</string>
+    <string name="mesto_pole_label">City name</string>
+    <string name="mesto_pridat">Add</string>
+    <string name="mesto_teplota">%1$.1f °C</string>
+    <string name="mesto_teplota_neznama">Temperature not known yet</string>
+    <string name="mesto_avatar_popis">City badge</string>
+
 
     <string name="poloha_zjistit">Find my position</string>
     <string name="poloha_vysvetleni">We need your position</string>
@@ -37,4 +41,14 @@
         <item>Celsius</item>
         <item>Fahrenheit</item>
     </string-array>
+    <string name="vizitka_email_popis">Email: %1$s</string>
+    <string name="vizitka_avatar_popis">Avatar of %1$s</string>
+
+    <string name="mesto_duplikat">This city is already in the list</string>
+    <string name="mesto_smazat_popis">Delete city %1$s</string>
+    <string name="mesto_smazat">Delete</string>
+    <plurals name="mesta_pocet">
+        <item quantity="one">%1$d city</item>
+        <item quantity="other">%1$d cities</item>
+    </plurals>
 </resources>
