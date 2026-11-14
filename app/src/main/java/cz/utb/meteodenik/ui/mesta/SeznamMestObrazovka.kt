@@ -233,6 +233,8 @@ private fun SeznamMestObsah(
     onSmazatMesto: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    // Rozepsaný text je jednoduchý lokální stav jednoho vstupního pole bez business logiky,
+// proto patří do rememberSaveable v UI, kde přežije rotaci i smrt procesu, a ne do ViewModelu.
     var rozepsanyNazev by rememberSaveable { mutableStateOf("") }
 
     Scaffold(
