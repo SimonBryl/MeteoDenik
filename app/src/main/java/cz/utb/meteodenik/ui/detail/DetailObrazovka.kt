@@ -78,15 +78,7 @@ private fun DetailObsah(
                     text = mesto.nazev,
                     style = MaterialTheme.typography.headlineMedium
                 )
-                Text(
-                    text = if (mesto.teplotaC != null) {
-                        stringResource(R.string.teplota_format, mesto.teplotaC)
-                    } else {
-                        stringResource(R.string.mesto_teplota_neznama)
-                    },
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+
             }
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -104,7 +96,7 @@ private fun DetailObsah(
 private fun DetailObsahPreview() {
     MeteoDenikTheme {
         DetailObsah(
-            mesto = Mesto(id = 1, nazev = "Zlín", teplotaC = 21.4),
+            Mesto(id = 1, nazev = "Zlín", sirka = 49.2265, delka = 17.6683),
             onZpet = {}
         )
     }
