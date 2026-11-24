@@ -23,8 +23,15 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cz.utb.meteodenik.R
+import cz.utb.meteodenik.model.MeteoZaznam
 import cz.utb.meteodenik.model.Mesto
+import cz.utb.meteodenik.model.StavPocasi
+import cz.utb.meteodenik.ui.mesta.textProUzivatele
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+
+private val FORMAT_CASU: DateTimeFormatter = DateTimeFormatter.ofPattern("d. M. yyyy HH:mm")
 
 @Composable
 fun DetailObrazovka(
@@ -35,6 +42,7 @@ fun DetailObrazovka(
 
     DetailObsah(
         mesto = stav.mesto,
+        pocasi = stav.pocasi,
         onZpet = onZpet
     )
 }
@@ -43,6 +51,7 @@ fun DetailObrazovka(
 @Composable
 private fun DetailObsah(
     mesto: Mesto?,
+    pocasi: MeteoZaznam?,
     onZpet: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -78,7 +87,33 @@ private fun DetailObsah(
                     text = mesto.nazev,
                     style = MaterialTheme.typography.headlineMedium
                 )
-
+                if (pocasi != null) {
+                    val stavText = stringResource(pocasi.stav.textProUzivatele())
+                    Text(
+                        text = stringResource(R.string.mesto_teplota_stav, pocasi.teplotaC, stavText),
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Text(
+                        text = stringResource(R.string.detail_vlhkost, pocasi.vlhkostProcent),
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                    Text(
+                        text = stringResource(R.string.detail_vitr, pocasi.rychlostVetruKmH),
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                    Text(
+                        text = stringResource(R.string.detail_cas, pocasi.cas.format(FORMAT_CASU)),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                } else {
+                    Text(
+                        text = stringResource(R.string.teplota_chybi),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -90,24 +125,20 @@ private fun DetailObsah(
     }
 }
 
-@Preview(name = "Detail — existující město", showBackground = true)
+@Preview(name = "Detail — s počasím", showBackground = true)
 @Preview(name = "Detail — tmavý režim", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun DetailObsahPreview() {
     MeteoDenikTheme {
         DetailObsah(
-            Mesto(id = 1, nazev = "Zlín", sirka = 49.2265, delka = 17.6683),
-            onZpet = {}
-        )
-    }
-}
-
-@Preview(name = "Detail — neexistující město", showBackground = true)
-@Composable
-private fun DetailObsahNeznamePreview() {
-    MeteoDenikTheme {
-        DetailObsah(
-            mesto = null,
+            mesto = Mesto(id = 1, nazev = "Zlín", sirka = 49.2265, delka = 17.6683),
+            pocasi = MeteoZaznam(
+                cas = LocalDateTime.of(2026, 11, 24, 14, 15),
+                teplotaC = 12.5,
+                vlhkostProcent = 68,
+                rychlostVetruKmH = 14.2,
+                stav = StavPocasi.POLOJASNO
+            ),
             onZpet = {}
         )
     }

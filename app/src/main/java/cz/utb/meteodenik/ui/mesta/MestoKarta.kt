@@ -28,8 +28,9 @@ fun MestoKarta(
                 style = MaterialTheme.typography.titleMedium
             )
             Text(
-                text = radek.pocasi?.let {
-                    stringResource(R.string.teplota_format, it.teplotaC)
+                text = radek.pocasi?.let { pocasi ->
+                    val stavText = stringResource(pocasi.stav.textProUzivatele())
+                    stringResource(R.string.mesto_teplota_stav, pocasi.teplotaC, stavText)
                 } ?: stringResource(R.string.teplota_chybi),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
