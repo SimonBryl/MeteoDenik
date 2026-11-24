@@ -7,7 +7,7 @@ import retrofit2.http.Query
 
 interface MeteoApi {
 
-    @GET("v1/neexistuje")
+    @GET("v1/forecast")
     suspend fun aktualniPocasi(
         @Query("latitude") sirka: Double,
         @Query("longitude") delka: Double,
