@@ -86,4 +86,7 @@
     <string name="akce_zrusit">Cancel</string>
     <string name="pridat_mesto_titulek">Add city</string>
     <string name="pridat_mesto_napoveda">City name (e.g. Prague)</string>
+
+    <string name="akce_naplanovat_aktualizaci">Schedule update</string>
+    <string name="akce_aktualizovat_hned">Update now</string>
 </resources>

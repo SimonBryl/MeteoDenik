@@ -24,12 +24,16 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cz.utb.meteodenik.R
 import cz.utb.meteodenik.data.nastaveni.JednotkaTeploty
+import androidx.compose.material3.Button
+import androidx.compose.ui.platform.LocalContext
+import cz.utb.meteodenik.prace.Planovac
 
 @Composable
 fun SeznamMestObrazovka(
     onMestoKliknuto: (Int) -> Unit,
     viewModel: MestaViewModel = hiltViewModel()
 ) {
+    val context = LocalContext.current
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
     var zobrazitDialog by rememberSaveable { mutableStateOf(false) }
     var novyNazev by rememberSaveable { mutableStateOf("") }
@@ -89,6 +93,19 @@ fun SeznamMestObrazovka(
                     TextButton(onClick = { viewModel.obnov(vynutit = true) }) {
                         Text(stringResource(R.string.akce_obnovit))
                     }
+                }
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Button(onClick = { Planovac.naplanujDenniAktualizaci(context) }) {
+                    Text(stringResource(R.string.akce_naplanovat_aktualizaci))
+                }
+                Button(onClick = { Planovac.aktualizujHned(context) }) {
+                    Text(stringResource(R.string.akce_aktualizovat_hned))
                 }
             }
             SeznamMestObsah(

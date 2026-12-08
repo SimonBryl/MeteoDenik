@@ -91,4 +91,7 @@
     <string name="akce_zrusit">Zrušit</string>
     <string name="pridat_mesto_titulek">Přidat město</string>
     <string name="pridat_mesto_napoveda">Název města (např. Praha)</string>
+
+    <string name="akce_naplanovat_aktualizaci">Naplánovat aktualizaci</string>
+    <string name="akce_aktualizovat_hned">Aktualizovat hned</string>
 </resources>
