@@ -94,4 +94,8 @@
 
     <string name="akce_naplanovat_aktualizaci">Naplánovat aktualizaci</string>
     <string name="akce_aktualizovat_hned">Aktualizovat hned</string>
+
+    <string name="akce_nacti_historii">Načti historii</string>
+    <string name="historie_chyba">Chyba: %1$s</string>
+    <string name="historie_vysledek">Historie (7 dní): %1$s</string>
 </resources>

@@ -89,4 +89,8 @@
 
     <string name="akce_naplanovat_aktualizaci">Schedule update</string>
     <string name="akce_aktualizovat_hned">Update now</string>
+
+    <string name="akce_nacti_historii">Load history</string>
+    <string name="historie_chyba">Error: %1$s</string>
+    <string name="historie_vysledek">History (7 days): %1$s</string>
 </resources>

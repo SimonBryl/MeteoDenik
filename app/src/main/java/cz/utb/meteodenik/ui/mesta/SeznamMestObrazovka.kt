@@ -108,6 +108,7 @@ fun SeznamMestObrazovka(
                     Text(stringResource(R.string.akce_aktualizovat_hned))
                 }
             }
+            HistorieSekce()
             SeznamMestObsah(
                 stav = stav,
                 onZkusitZnovu = { viewModel.obnov(vynutit = true) },
