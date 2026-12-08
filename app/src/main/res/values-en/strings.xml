@@ -80,4 +80,5 @@
     <string name="detail_zpet">Back</string>
     <string name="detail_titulek">City detail</string>
 
+    <string name="teplota_s_jednotkou">%1$.1f %2$s</string>
 </resources>
