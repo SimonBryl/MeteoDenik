@@ -98,4 +98,8 @@
     <string name="akce_nacti_historii">Načti historii</string>
     <string name="historie_chyba">Chyba: %1$s</string>
     <string name="historie_vysledek">Historie (7 dní): %1$s</string>
+
+    <string name="akce_naplanovat_historii">Naplánovat historii</string>
+    <string name="stav_ulohy_format">Stav úlohy: %1$s</string>
+    <string name="stav_ulohy_nenaplanovano">NENAPLÁNOVÁNO</string>
 </resources>

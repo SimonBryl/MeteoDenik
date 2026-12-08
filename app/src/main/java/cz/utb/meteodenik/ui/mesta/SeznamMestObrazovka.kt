@@ -27,6 +27,8 @@ import cz.utb.meteodenik.data.nastaveni.JednotkaTeploty
 import androidx.compose.material3.Button
 import androidx.compose.ui.platform.LocalContext
 import cz.utb.meteodenik.prace.Planovac
+import androidx.compose.runtime.remember
+import androidx.work.WorkManager
 
 @Composable
 fun SeznamMestObrazovka(
@@ -34,6 +36,12 @@ fun SeznamMestObrazovka(
     viewModel: MestaViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
+    val workManager = remember(context) { WorkManager.getInstance(context) }
+    val stavyUlohy by remember(workManager) {
+        workManager.getWorkInfosForUniqueWorkFlow(Planovac.JMENO_HISTORIE_AKTUALIZACE)
+    }.collectAsStateWithLifecycle(initialValue = emptyList())
+    val stavText = stavyUlohy.firstOrNull()?.state?.name
+        ?: stringResource(R.string.stav_ulohy_nenaplanovano)
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
     var zobrazitDialog by rememberSaveable { mutableStateOf(false) }
     var novyNazev by rememberSaveable { mutableStateOf("") }
@@ -107,6 +115,21 @@ fun SeznamMestObrazovka(
                 Button(onClick = { Planovac.aktualizujHned(context) }) {
                     Text(stringResource(R.string.akce_aktualizovat_hned))
                 }
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Button(onClick = { Planovac.naplanujAktualizaciHistorie(context) }) {
+                    Text(stringResource(R.string.akce_naplanovat_historii))
+                }
+                Text(
+                    text = stringResource(R.string.stav_ulohy_format, stavText),
+                    style = MaterialTheme.typography.bodyMedium
+                )
             }
             HistorieSekce()
             SeznamMestObsah(

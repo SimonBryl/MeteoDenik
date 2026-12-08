@@ -93,4 +93,8 @@
     <string name="akce_nacti_historii">Load history</string>
     <string name="historie_chyba">Error: %1$s</string>
     <string name="historie_vysledek">History (7 days): %1$s</string>
+
+    <string name="akce_naplanovat_historii">Schedule history</string>
+    <string name="stav_ulohy_format">Task state: %1$s</string>
+    <string name="stav_ulohy_nenaplanovano">NOT SCHEDULED</string>
 </resources>
