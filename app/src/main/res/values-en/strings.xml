@@ -81,4 +81,9 @@
     <string name="detail_titulek">City detail</string>
 
     <string name="teplota_s_jednotkou">%1$.1f %2$s</string>
+
+    <string name="akce_pridat">Add</string>
+    <string name="akce_zrusit">Cancel</string>
+    <string name="pridat_mesto_titulek">Add city</string>
+    <string name="pridat_mesto_napoveda">City name (e.g. Prague)</string>
 </resources>

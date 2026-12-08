@@ -5,12 +5,17 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -26,6 +31,40 @@ fun SeznamMestObrazovka(
     viewModel: MestaViewModel = hiltViewModel()
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
+    var zobrazitDialog by rememberSaveable { mutableStateOf(false) }
+    var novyNazev by rememberSaveable { mutableStateOf("") }
+
+    if (zobrazitDialog) {
+        AlertDialog(
+            onDismissRequest = { zobrazitDialog = false },
+            title = { Text(stringResource(R.string.pridat_mesto_titulek)) },
+            text = {
+                OutlinedTextField(
+                    value = novyNazev,
+                    onValueChange = { novyNazev = it },
+                    label = { Text(stringResource(R.string.pridat_mesto_napoveda)) },
+                    singleLine = true
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        viewModel.pridejMestoPodleNazvu(novyNazev)
+                        novyNazev = ""
+                        zobrazitDialog = false
+                    },
+                    enabled = novyNazev.isNotBlank()
+                ) {
+                    Text(stringResource(R.string.akce_pridat))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { zobrazitDialog = false }) {
+                    Text(stringResource(R.string.akce_zrusit))
+                }
+            }
+        )
+    }
 
     Scaffold { insety ->
         Column(modifier = Modifier.padding(insety)) {
@@ -41,6 +80,9 @@ fun SeznamMestObrazovka(
                     style = MaterialTheme.typography.headlineSmall
                 )
                 Row {
+                    TextButton(onClick = { zobrazitDialog = true }) {
+                        Text(stringResource(R.string.akce_pridat))
+                    }
                     TextButton(onClick = viewModel::prepniJednotku) {
                         Text(if (stav.jednotka == JednotkaTeploty.CELSIUS) "°C" else "°F")
                     }

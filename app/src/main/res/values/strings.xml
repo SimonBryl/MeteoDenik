@@ -86,4 +86,9 @@
     <string name="detail_titulek">Detail města</string>
 
     <string name="teplota_s_jednotkou">%1$.1f %2$s</string>
+
+    <string name="akce_pridat">Přidat</string>
+    <string name="akce_zrusit">Zrušit</string>
+    <string name="pridat_mesto_titulek">Přidat město</string>
+    <string name="pridat_mesto_napoveda">Název města (např. Praha)</string>
 </resources>

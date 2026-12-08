@@ -15,6 +15,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import cz.utb.meteodenik.data.VysledekSite
+import kotlin.collections.copy
 
 @HiltViewModel
 class MestaViewModel @Inject constructor(
@@ -70,6 +72,28 @@ class MestaViewModel @Inject constructor(
                 JednotkaTeploty.CELSIUS
             }
             nastaveni.nastavJednotku(nova)
+        }
+    }
+    fun pridejMestoPodleNazvu(nazev: String) {
+        val ocisteny = nazev.trim()
+        if (ocisteny.isEmpty()) return
+        viewModelScope.launch {
+            stavAkce.update { it.copy(nacitaSe = true, chyba = null) }
+            try {
+                when (val vysledek = repository.najdiMesta(ocisteny)) {
+                    is VysledekSite.Uspech -> {
+                        val prvni = vysledek.data.firstOrNull()
+                        if (prvni != null) {
+                            repository.pridejMesto(prvni)
+                        }
+                    }
+                    is VysledekSite.Selhani -> {
+                        stavAkce.update { it.copy(chyba = vysledek.duvod) }
+                    }
+                }
+            } finally {
+                stavAkce.update { it.copy(nacitaSe = false) }
+            }
         }
     }
 }

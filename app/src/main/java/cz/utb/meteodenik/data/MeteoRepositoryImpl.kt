@@ -26,11 +26,7 @@ class MeteoRepositoryImpl @Inject constructor(
         dao.sledujMestaSMerenimi().map { radky -> radky.map { it.doDomeny() } }
 
     override suspend fun obnovPocasi(vynutit: Boolean): DuvodSelhani? {
-        if (dao.nactiMesta().isEmpty()) {
-            dao.vlozMesto(MestoEntity(nazev = "Zlín", sirka = 49.2265, delka = 17.6683))
-            dao.vlozMesto(MestoEntity(nazev = "Brno", sirka = 49.1951, delka = 16.6068))
-            dao.vlozMesto(MestoEntity(nazev = "Ostrava", sirka = 49.8209, delka = 18.2625))
-        }
+
 
         val mesta = dao.nactiMesta()
         var prvniChyba: DuvodSelhani? = null
