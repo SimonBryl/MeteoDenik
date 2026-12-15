@@ -75,8 +75,8 @@ class MestaViewModel @Inject constructor(
         }
     }
     fun pridejMestoPodleNazvu(nazev: String) {
-        val ocisteny = nazev.trim()
-        if (ocisteny.isEmpty()) return
+        val ocisteny = nazev.trim().take(80)
+        if (ocisteny.length < 2) return
         viewModelScope.launch {
             stavAkce.update { it.copy(nacitaSe = true, chyba = null) }
             try {
