@@ -26,8 +26,10 @@ android {
     buildTypes {
         release {
             optimization {
-                enable = false
+                enable = true
             }
+            // Jen dočasně pro dnešní testování, aby šlo APK podepsat a analyzovat:
+            //signingConfig = signingConfigs.getByName("debug")
         }
     }
     compileOptions {
