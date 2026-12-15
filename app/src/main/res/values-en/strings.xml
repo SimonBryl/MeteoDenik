@@ -102,4 +102,10 @@
     <string name="vyber_obrazek">Choose image</string>
     <string name="obrazek_mesta">City image</string>
     <string name="akce_test_provider">Test provider</string>
+
+    <string name="export_csv_popis">Share diary as CSV</string>
+
+    <string name="provider_vsechna_mesta">All cities</string>
+    <string name="provider_mesto_2">City #2</string>
+    <string name="provider_neznama_cesta">Unknown path</string>
 </resources>

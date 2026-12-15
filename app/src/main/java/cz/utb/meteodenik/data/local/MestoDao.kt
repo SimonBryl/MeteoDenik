@@ -31,6 +31,9 @@ interface MestoDao {
     @Query("DELETE FROM zaznamy WHERE zmereno_v < :hranice")
     suspend fun smazStarsiNez(hranice: String): Int
 
+    // Metody pro MestaProvider jsou blokující (ne suspend), protože rozhraní ContentProvideru
+    // je synchronní (query musí ihned vrátit Cursor bez korutiny) a jeho metody neběží
+    // na hlavním vlákně (systém je volá z vláken Binder poolu, klient pak z Dispatchers.IO).
     @Query("""
         SELECT m.id AS id, m.nazev AS nazev, m.zem_sirka AS sirka, m.zem_delka AS delka,
                (SELECT z.teplota_c FROM zaznamy z

@@ -29,6 +29,9 @@ class MestaProvider : ContentProvider() {
         fun mestoDao(): MestoDao
     }
 
+    // DAO se získává až líně (by lazy) při prvním dotazu, ne v onCreate(),
+    // protože onCreate() běží ještě před Application.onCreate() a otevírání databáze
+    // by zbytečně zdrželo start celé aplikace (a context v té chvíli ještě nemusí být připravený).
     private val dao: MestoDao by lazy {
         val aplikace = requireNotNull(context).applicationContext
         EntryPointAccessors.fromApplication(aplikace, MestaProviderVstup::class.java).mestoDao()
@@ -112,6 +115,9 @@ class MestaProvider : ContentProvider() {
         return smazano
     }
 
+    // Metoda update() je v ContentProvideru abstraktní a musí být přepsána, ale MestaProvider
+    // je navržen pouze pro čtení, přidávání a mazání celých záznamů; hromadná změna sloupců
+    // nedává v kontraktu smysl, proto záměrně vyhazuje UnsupportedOperationException místo tiché 0.
     override fun update(
         uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<out String>?
     ): Int = throw UnsupportedOperationException("MestaProvider je jen pro čtení, vkládání a mazání")
