@@ -10,8 +10,10 @@ import java.io.File
 object CsvExport {
 
     fun vytvorCsv(context: Context, mesta: List<MestoSPocasim>): Uri {
-        val slozka = File(context.filesDir, "export").apply { mkdirs() }
+        val slozka = File(context.filesDir, "export").apply { mkdirs()
+            listFiles()?.forEach { it.delete() } }
         val soubor = File(slozka, "meteodenik.csv")
+
 
         soubor.bufferedWriter(Charsets.UTF_8).use { out ->
             out.write("\uFEFF")
