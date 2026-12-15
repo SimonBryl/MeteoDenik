@@ -30,4 +30,20 @@ interface MestoDao {
 
     @Query("DELETE FROM zaznamy WHERE zmereno_v < :hranice")
     suspend fun smazStarsiNez(hranice: String): Int
+
+    @Query("""
+        SELECT m.id AS id, m.nazev AS nazev, m.zem_sirka AS sirka, m.zem_delka AS delka,
+               (SELECT z.teplota_c FROM zaznamy z
+                 WHERE z.mesto_id = m.id
+                 ORDER BY z.zmereno_v DESC LIMIT 1) AS teplota
+        FROM mesta m
+        ORDER BY m.nazev
+    """)
+    fun mestaProProvider(): List<MestoProProvider>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    fun vlozMestoBlokujici(mesto: MestoEntity): Long
+
+    @Query("DELETE FROM mesta WHERE id = :id")
+    fun smazMestoBlokujici(id: Int): Int
 }

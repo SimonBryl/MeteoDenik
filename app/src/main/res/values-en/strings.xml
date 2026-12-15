@@ -97,4 +97,9 @@
     <string name="akce_naplanovat_historii">Schedule history</string>
     <string name="stav_ulohy_format">Task state: %1$s</string>
     <string name="stav_ulohy_nenaplanovano">NOT SCHEDULED</string>
+
+    <string name="export_csv">Export CSV</string>
+    <string name="vyber_obrazek">Choose image</string>
+    <string name="obrazek_mesta">City image</string>
+    <string name="akce_test_provider">Test provider</string>
 </resources>

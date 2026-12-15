@@ -1,6 +1,7 @@
 package cz.utb.meteodenik.ui.detail
 
 import android.content.res.Configuration
+import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -16,16 +17,18 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cz.utb.meteodenik.R
 import cz.utb.meteodenik.model.MeteoZaznam
 import cz.utb.meteodenik.model.Mesto
 import cz.utb.meteodenik.model.StavPocasi
+import cz.utb.meteodenik.ui.VyberObrazkuProMesto
 import cz.utb.meteodenik.ui.mesta.textProUzivatele
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
 import java.time.LocalDateTime
@@ -36,13 +39,23 @@ private val FORMAT_CASU: DateTimeFormatter = DateTimeFormatter.ofPattern("d. M. 
 @Composable
 fun DetailObrazovka(
     onZpet: () -> Unit,
-    viewModel: DetailViewModel = hiltViewModel()
+    viewModel: DetailViewModel = hiltViewModel(),
+    obrazekViewModel: ObrazekMestaViewModel = hiltViewModel()
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
+    val mestoId = stav.mesto?.id
+    val ulozenaAdresa by remember(mestoId) {
+        if (mestoId != null) obrazekViewModel.adresa(mestoId)
+        else kotlinx.coroutines.flow.flowOf(null)
+    }.collectAsStateWithLifecycle(initialValue = null)
 
     DetailObsah(
         mesto = stav.mesto,
         pocasi = stav.pocasi,
+        ulozenaAdresa = ulozenaAdresa,
+        onObrazekVybran = { uri ->
+            if (mestoId != null) obrazekViewModel.uloz(mestoId, uri.toString())
+        },
         onZpet = onZpet
     )
 }
@@ -53,7 +66,9 @@ private fun DetailObsah(
     mesto: Mesto?,
     pocasi: MeteoZaznam?,
     onZpet: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    ulozenaAdresa: String? = null,
+    onObrazekVybran: (Uri) -> Unit = {}
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -114,6 +129,11 @@ private fun DetailObsah(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
+
+                VyberObrazkuProMesto(
+                    ulozenaAdresa = ulozenaAdresa,
+                    onVybrano = onObrazekVybran
+                )
             }
 
             Spacer(modifier = Modifier.height(8.dp))

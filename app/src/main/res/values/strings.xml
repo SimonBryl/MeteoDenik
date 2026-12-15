@@ -102,4 +102,9 @@
     <string name="akce_naplanovat_historii">Naplánovat historii</string>
     <string name="stav_ulohy_format">Stav úlohy: %1$s</string>
     <string name="stav_ulohy_nenaplanovano">NENAPLÁNOVÁNO</string>
+
+    <string name="export_csv">Export CSV</string>
+    <string name="vyber_obrazek">Vybrat obrázek</string>
+    <string name="obrazek_mesta">Obrázek města</string>
+    <string name="akce_test_provider">Test provideru</string>
 </resources>

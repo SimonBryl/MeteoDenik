@@ -1,11 +1,13 @@
 package cz.utb.meteodenik.ui.mesta
 
+import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -14,28 +16,34 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import cz.utb.meteodenik.R
-import cz.utb.meteodenik.data.nastaveni.JednotkaTeploty
-import androidx.compose.material3.Button
-import androidx.compose.ui.platform.LocalContext
-import cz.utb.meteodenik.prace.Planovac
-import androidx.compose.runtime.remember
 import androidx.work.WorkManager
+import cz.utb.meteodenik.R
+import cz.utb.meteodenik.data.CsvExport
+import cz.utb.meteodenik.data.nastaveni.JednotkaTeploty
+import cz.utb.meteodenik.prace.Planovac
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 fun SeznamMestObrazovka(
     onMestoKliknuto: (Int) -> Unit,
-    viewModel: MestaViewModel = hiltViewModel()
+    viewModel: MestaViewModel = hiltViewModel(),
+    providerViewModel: ProviderTestViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val workManager = remember(context) { WorkManager.getInstance(context) }
     val stavyUlohy by remember(workManager) {
         workManager.getWorkInfosForUniqueWorkFlow(Planovac.JMENO_HISTORIE_AKTUALIZACE)
@@ -130,6 +138,27 @@ fun SeznamMestObrazovka(
                     text = stringResource(R.string.stav_ulohy_format, stavText),
                     style = MaterialTheme.typography.bodyMedium
                 )
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Button(onClick = {
+                    scope.launch {
+                        val uri = withContext(Dispatchers.IO) {
+                            CsvExport.vytvorCsv(context, stav.mesta)
+                        }
+                        val chooser = Intent.createChooser(CsvExport.sdilejIntent(uri), null)
+                        context.startActivity(chooser)
+                    }
+                }) {
+                    Text(stringResource(R.string.export_csv))
+                }
+                Button(onClick = { providerViewModel.otestuj() }) {
+                    Text(stringResource(R.string.akce_test_provider))
+                }
             }
             HistorieSekce()
             SeznamMestObsah(
