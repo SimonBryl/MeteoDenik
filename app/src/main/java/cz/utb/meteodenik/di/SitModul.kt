@@ -36,6 +36,16 @@ object SitModul {
     fun poskytniKlienta(): OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(10, TimeUnit.SECONDS)
         .readTimeout(15, TimeUnit.SECONDS)
+        .addInterceptor { chain ->
+            val pozadavek = chain.request().newBuilder()
+                .apply {
+                    if (BuildConfig.METEO_API_KLIC.isNotEmpty()) {
+                        addHeader("X-Demo-Key", BuildConfig.METEO_API_KLIC)
+                    }
+                }
+                .build()
+            chain.proceed(pozadavek)
+        }
         .apply {
             if (BuildConfig.DEBUG) {
                 addInterceptor(HttpLoggingInterceptor().apply {
